@@ -12,10 +12,10 @@ declare(strict_types=1);
  * 1. DATABASE CONFIGURATION
  * ========================================================================= */
 if (!defined('VE_DB_HOST')) define('VE_DB_HOST', getenv('VE_DB_HOST') ?: (getenv('DB_HOST') ?: 'localhost'));
-if (!defined('VE_DB_PORT')) define('VE_DB_PORT', (int)(getenv('VE_DB_PORT') ?: (getenv('DB_PORT') ?: 3307)));
-if (!defined('VE_DB_NAME')) define('VE_DB_NAME', getenv('VE_DB_NAME') ?: (getenv('DB_NAME') ?: 'a1676fyx_tushar'));
-if (!defined('VE_DB_USER')) define('VE_DB_USER', getenv('VE_DB_USER') ?: (getenv('DB_USER') ?: 'a1676fyx_tushar'));
-if (!defined('VE_DB_PASS')) define('VE_DB_PASS', getenv('VE_DB_PASS') !== false ? getenv('VE_DB_PASS') : (getenv('DB_PASS') !== false ? getenv('DB_PASS') : 'TusharTheGreatFuckBoy0704'));
+if (!defined('VE_DB_PORT')) define('VE_DB_PORT', (int)(getenv('VE_DB_PORT') ?: (getenv('DB_PORT') ?: 3306)));
+if (!defined('VE_DB_NAME')) define('VE_DB_NAME', getenv('VE_DB_NAME') ?: (getenv('DB_NAME') ?: 'vision_exim'));
+if (!defined('VE_DB_USER')) define('VE_DB_USER', getenv('VE_DB_USER') ?: (getenv('DB_USER') ?: 'root'));
+if (!defined('VE_DB_PASS')) define('VE_DB_PASS', getenv('VE_DB_PASS') !== false ? getenv('VE_DB_PASS') : (getenv('DB_PASS') !== false ? getenv('DB_PASS') : ''));
 
 
 /* =========================================================================
