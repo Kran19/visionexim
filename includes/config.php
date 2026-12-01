@@ -9,13 +9,35 @@ declare(strict_types=1);
  */
 
 /* =========================================================================
- * 1. DATABASE CONFIGURATION
+ * 1. DATABASE CONFIGURATION (Auto-detect Local vs Live)
  * ========================================================================= */
-if (!defined('VE_DB_HOST')) define('VE_DB_HOST', getenv('VE_DB_HOST') ?: (getenv('DB_HOST') ?: 'localhost'));
-if (!defined('VE_DB_PORT')) define('VE_DB_PORT', (int)(getenv('VE_DB_PORT') ?: (getenv('DB_PORT') ?: 3306)));
-if (!defined('VE_DB_NAME')) define('VE_DB_NAME', getenv('VE_DB_NAME') ?: (getenv('DB_NAME') ?: 'vision_exim'));
-if (!defined('VE_DB_USER')) define('VE_DB_USER', getenv('VE_DB_USER') ?: (getenv('DB_USER') ?: 'root'));
-if (!defined('VE_DB_PASS')) define('VE_DB_PASS', getenv('VE_DB_PASS') !== false ? getenv('VE_DB_PASS') : (getenv('DB_PASS') !== false ? getenv('DB_PASS') : ''));
+$veHost = strtolower((string)($_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME'] ?? ''));
+$veHostNoPort = (string)preg_replace('/:\d+$/', '', $veHost);
+$veIsLocal = in_array($veHostNoPort, ['localhost', '127.0.0.1', '::1'], true)
+    || str_ends_with($veHostNoPort, '.local')
+    || (PHP_SAPI === 'cli' && PHP_OS_FAMILY === 'Windows');
+
+if ($veIsLocal) {
+    // Local WAMP database credentials
+    $veDefaultHost = 'localhost';
+    $veDefaultPort = 3306;
+    $veDefaultName = 'vision_exim';
+    $veDefaultUser = 'root';
+    $veDefaultPass = '';
+} else {
+    // Live / cPanel database credentials
+    $veDefaultHost = 'localhost';
+    $veDefaultPort = 3307;
+    $veDefaultName = 'a1676fyx_tushar';
+    $veDefaultUser = 'a1676fyx_tushar';
+    $veDefaultPass = 'TusharTheGreatFuckBoy0704';
+}
+
+if (!defined('VE_DB_HOST')) define('VE_DB_HOST', getenv('VE_DB_HOST') ?: (getenv('DB_HOST') ?: $veDefaultHost));
+if (!defined('VE_DB_PORT')) define('VE_DB_PORT', (int)(getenv('VE_DB_PORT') ?: (getenv('DB_PORT') ?: $veDefaultPort)));
+if (!defined('VE_DB_NAME')) define('VE_DB_NAME', getenv('VE_DB_NAME') ?: (getenv('DB_NAME') ?: $veDefaultName));
+if (!defined('VE_DB_USER')) define('VE_DB_USER', getenv('VE_DB_USER') ?: (getenv('DB_USER') ?: $veDefaultUser));
+if (!defined('VE_DB_PASS')) define('VE_DB_PASS', getenv('VE_DB_PASS') !== false ? getenv('VE_DB_PASS') : (getenv('DB_PASS') !== false ? getenv('DB_PASS') : $veDefaultPass));
 
 
 /* =========================================================================
